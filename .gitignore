@@ -1,0 +1,9 @@
+
+.vscode/
+.idea/
+*.log
+node_modules/
+vendor/
+.DS_Store
+Thumbs.db
+tmp/

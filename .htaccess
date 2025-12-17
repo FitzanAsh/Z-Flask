@@ -1,0 +1,20 @@
+RewriteEngine On
+RewriteBase /Z-Flask/
+
+# Redirect index.php to /home
+RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ /Z-Flask/index\.php\ HTTP/
+RewriteRule ^index\.php$ /Z-Flask/home [R=301,L]
+
+# Redirect any .php file to its extension-less version (excluding API)
+RewriteCond %{REQUEST_URI} !/api/
+RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ /Z-Flask/(.+)\.php\ HTTP/
+RewriteRule ^(.+)\.php$ /Z-Flask/$1 [R=301,L]
+
+# Route /home to index.php
+RewriteRule ^home/?$ index.php [L]
+
+# Route extension-less URLs to .php files if they exist
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}\.php -f
+RewriteRule ^(.+?)/?$ $1.php [L]
+
